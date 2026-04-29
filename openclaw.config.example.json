@@ -1,0 +1,54 @@
+{
+  "models": {
+    "providers": {
+      "primary": {
+        "baseUrl": "https://dashscope.aliyuncs.com/v1",
+        "apiKey": "${BAILIAN_API_KEY}",
+        "models": ["qwen3.5-plus"]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "bailian/qwen3.5-plus"
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "feishu": {
+        "enabled": true,
+        "config": {
+          "appId": "${FEISHU_APP_ID}",
+          "appSecret": "${FEISHU_APP_SECRET}"
+        }
+      },
+      "imessage": {
+        "enabled": true,
+        "config": {
+          "phone": "${IMESSAGE_PHONE}"
+        }
+      }
+    }
+  },
+  "cron": {
+    "jobs": [
+      {
+        "name": "weather-alert",
+        "schedule": "30 7 * * *",
+        "task": "Check weather for Longhua & Yantian"
+      },
+      {
+        "name": "journal-organizer",
+        "schedule": "30 2 * * *",
+        "task": "Organize daily journal entries"
+      },
+      {
+        "name": "stock-monitor",
+        "schedule": "*/30 9-15 * * 1-5",
+        "task": "Monitor A-share/HK/US stocks"
+      }
+    ]
+  }
+}
